@@ -15,19 +15,38 @@
   },
   "build": {
     "appId": "com.uraiqat.values",
-    "files": ["main.js", "app/**/*"],
-    "directories": { "buildResources": "build" },
-    "win": { "target": ["appx", "nsis"], "icon": "build/icon.png" },
+    "files": [
+      "main.js",
+      "app/**/*"
+    ],
+    "directories": {
+      "buildResources": "build"
+    },
+    "win": {
+      "target": [
+        "appx",
+        "nsis"
+      ],
+      "icon": "build/icon.png",
+      "executableName": "ValuesApp"
+    },
     "appx": {
       "identityName": "AboKhader.ValuesApp",
       "publisher": "CN=6F7DEFF2-4122-4064-9EA1-202916C5918B",
       "publisherDisplayName": "Abo Khader",
       "displayName": "بناء القيم والأخلاق العالية",
-      "languages": ["ar-JO", "en-US"],
+      "languages": [
+        "ar-JO",
+        "en-US"
+      ],
       "backgroundColor": "#0f5a46",
-      "showNameOnTiles": true
+      "showNameOnTiles": true,
+      "applicationId": "ValuesApp"
     },
-    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
     "artifactName": "ValuesApp-${version}.${ext}"
   }
 }
