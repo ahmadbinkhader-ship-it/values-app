@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>بناء القيم والأخلاق العالية</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; font-src 'self'">
+<link rel="stylesheet" href="fonts.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<style>
+/* VOICE: دافئ، وقور، تربوي — كتاب قيم تقرؤه الأسرة والمؤسسة معًا
+   IDEA: «الشجرة الطيبة» أصلها ثابت وفرعها في السماء — كل قيمة ورقة على غصن عائلتها
+   PICTURE: شجرة حيّة مرسومة بالكود، أغصانها الثمانية عائلات القيم وأوراقها 53 قيمة قابلة للنقر
+   COLOUR/TYPE: أخضر الزيتون العميق + ذهب التمر + بياض الورق؛ Reem Kufi للعناوين، Tajawal للنص، Amiri للآيات
+   LAYOUT: شريط تنقل، ثم الشجرة كبيرة، ثم قيمة اليوم والعائلات؛ صفحة القيمة كتاب بفصول متتابعة */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf6,#0d1512);--card:light-dark(#ffffff,#14201c);--ink:light-dark(#17231f,#e8efe9);--mute:light-dark(#5a6862,#9fb0a8);--line:light-dark(#e3e6df,#25342e);--g:light-dark(#0f5a46,#5fc3a0);--g2:light-dark(#e6f1ec,#173329);--gold:light-dark(#a66d0a,#e8b64c);--gold2:light-dark(#fbf1dc,#2e2512)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 Tajawal,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Reem Kufi",Tajawal,sans-serif;line-height:1.25;text-wrap:balance;margin:0 0 .4em}
+a{color:var(--g)}button{font:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.scroll{overflow-x:auto;display:flex;gap:6px;scrollbar-width:thin}.scroll a,.scroll button{flex:none}
+.q{font-family:Amiri,serif;font-size:1.25em;line-height:1.9}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:12px;padding:10px 0;flex-wrap:wrap}
+.brand{font-family:"Reem Kufi";font-weight:700;font-size:20px;color:var(--g);text-decoration:none;display:flex;align-items:center;gap:8px}
+.brand svg{width:30px;height:30px}
+.srch{flex:1;position:relative;min-width:180px}
+.srch input{width:100%;font:16px Tajawal;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.srch input:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#res{position:absolute;inset-inline:0;top:110%;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px #0002;display:none;max-height:60vh;overflow:auto}
+#res a{display:block;padding:10px 14px;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--line)}#res a:hover{background:var(--g2)}
+nav.scroll{padding:0 0 10px}
+nav a{padding:8px 14px;border-radius:999px;text-decoration:none;color:var(--ink);font-size:15px;min-height:40px;display:flex;align-items:center;background:var(--card);border:1px solid var(--line)}
+nav a.on{background:var(--g);color:#fff;border-color:var(--g)}
+</style>
+<header><div class="wrap">
+ <div class="top">
+  <a class="brand" href="#"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 30V16" stroke="#7a5418" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="11" r="9" fill="#0f5a46"/><circle cx="11" cy="9" r="2" fill="#e8b64c"/><circle cx="20" cy="13" r="2" fill="#e8b64c"/></svg>بناء القيم</a>
+  <div class="srch"><input id="q" type="search" placeholder="ابحث عن قيمة… الصبر، العدل، Courage" aria-label="بحث"><div id="res"></div></div>
+  <button class="btn pri" id="inst" type="button" hidden><span></span></button>
+ </div>
+ <nav class="scroll" id="nav"></nav>
+</div></header>
+<style>
+.ded{background:linear-gradient(90deg,var(--g),light-dark(#14705a,#1d4a3c));color:#fff;text-align:center;padding:10px 16px;font-size:15px;line-height:1.7}
+.ded b{font-family:"Reem Kufi";font-size:17px;color:#fbe1a6;font-weight:500}
+.ded small{display:block;opacity:.88;font-size:13px}
+#instNote{display:none;background:var(--gold2);border:1px solid var(--gold);border-radius:14px;padding:12px 16px;margin:12px auto;max-width:900px;font-size:15px}
+</style>
+<div class="ded" role="note">عملٌ خيريّ وصدقةٌ جارية عن روح أمي الغالية <b>الحاجة سليمة محمود عريقات</b> — اللهم ارحمها واغفر لها، ونوّر قبرها، واجعل كل قيمة تُغرس بهذا العمل في ميزان حسناتها
+<small>إعداد: م. أحمد خضر عريقات · نرجو ممن انتفع به أن يدعو لها بالرحمة والمغفرة</small></div>
+<div class="wrap"><div id="instNote" role="status"></div></div>
+
+<style>
+main{min-height:70vh}
+.band{padding:clamp(24px,4vw,56px) 0}
+.hero h1{font-size:clamp(32px,5vw,52px);color:var(--g);margin-bottom:.2em}
+.hero p.lead{font-size:18px;color:var(--mute);max-width:62ch;margin:0}
+.verse{background:var(--gold2);border-inline-start:4px solid var(--gold);padding:12px 18px;border-radius:12px;margin:18px 0}
+.verse small{display:block;color:var(--mute);font-family:Tajawal;font-size:14px}
+.fig{position:relative;height:clamp(420px,62vw,620px);margin-top:10px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.leaf{cursor:pointer;transition:r .2s}.leaf:hover{stroke:var(--ink);stroke-width:2}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);padding:4px 10px;border-radius:8px;font-size:14px;display:none;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{display:inline-flex;align-items:center;min-height:36px;padding:4px 12px;border-radius:999px;background:var(--g2);color:var(--ink);text-decoration:none;font-size:15px;border:1px solid transparent}
+.chip:hover{border-color:var(--g)}
+.chip.seen::after{content:"✓";margin-inline-start:6px;color:var(--g);font-size:12px}
+.today{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:center;background:var(--g);color:#fff;border-radius:22px;padding:clamp(20px,3vw,36px)}
+.today h2{font-size:clamp(30px,4vw,44px);color:#fff}
+.today .q{color:#fbe9c2}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 18px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none;font-size:15px}
+.btn.pri{background:var(--gold);color:#fff;border-color:var(--gold)}
+.btn.sm{min-height:36px;padding:4px 12px;font-size:14px}
+.prog{height:10px;background:var(--line);border-radius:9px;overflow:hidden}.prog i{display:block;height:100%;background:var(--gold)}
+.sec-h{display:flex;align-items:end;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.sec-h h2{font-size:clamp(24px,3vw,32px);margin:0}
+.mute{color:var(--mute)}
+@media(max-width:700px){.today{grid-template-columns:1fr}}
+@media(max-width:639px){.fig{height:600px}}
+</style>
+<main id="app"></main>
+
+<style>
+.vh{color:#fff;border-radius:0 0 28px 28px;padding:clamp(24px,4vw,48px) 0}
+.vh h1{font-size:clamp(36px,6vw,56px);color:#fff;margin:4px 0}
+.vh .en{opacity:.85;font-size:16px;letter-spacing:.02em}
+.vh p{font-size:19px;max-width:65ch;margin:10px 0 0}
+.vh .tag{display:inline-block;background:#ffffff26;padding:3px 12px;border-radius:999px;font-size:14px;text-decoration:none;color:#fff}
+.sub{position:sticky;top:var(--hh,108px);z-index:10;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line)}
+.sub button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;min-height:40px;cursor:pointer;font-size:14px}
+.blk{padding:28px 0;border-bottom:1px solid var(--line);scroll-margin-top:170px}
+.blk h2{font-size:clamp(22px,2.6vw,28px);color:var(--g);display:flex;align-items:center;gap:10px}
+.blk h2 .n{width:34px;height:34px;border-radius:10px;background:var(--g2);display:inline-grid;place-items:center;font-size:16px;color:var(--g)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.three .card h3{font-size:17px;color:var(--gold)}
+ol.steps{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:10px}
+ol.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;padding-inline-start:58px;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;inset-inline-start:14px;top:12px;width:30px;height:30px;border-radius:50%;background:var(--gold);color:#fff;display:grid;place-items:center;font-weight:700}
+[hidden]{display:none!important}
+table.smart{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden}
+.smart td,.smart th{padding:10px 14px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+.smart th{width:9em;background:var(--g2);color:var(--g);font-weight:700}
+.smart th b{font-family:Georgia,serif;font-size:20px;color:var(--gold);margin-inline-end:6px}
+.story{background:var(--gold2);border-radius:20px;padding:22px 24px;font-size:18px;line-height:2}
+.story h3{color:var(--gold)}
+.moral{margin-top:12px;font-weight:700;color:var(--g)}
+.kq{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px;margin-top:14px}
+.kq>div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;border-top:5px solid var(--c)}
+.kq b.w{display:inline-block;background:var(--c);color:#fff;border-radius:999px;padding:0 12px;font-family:"Reem Kufi";font-size:15px;margin-bottom:6px}
+.kq p{margin:0 0 6px;font-size:16.5px;font-weight:500}
+.kq details summary{cursor:pointer;color:var(--mute);font-size:14px;min-height:28px}
+.kq details p{font-weight:400;color:var(--g);font-size:15px}
+.bal{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch;text-align:center}
+.bal div{border-radius:14px;padding:14px}
+.bal .x{background:light-dark(#fdeaea,#3a1717)}.bal .m{background:var(--g);color:#fff;font-weight:700;display:grid;place-items:center;font-family:"Reem Kufi";font-size:20px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;white-space:pre-line}
+.post .btn{margin-top:10px}
+.pn{display:flex;justify-content:space-between;gap:10px;padding:24px 0;flex-wrap:wrap}
+@media(max-width:760px){.three{grid-template-columns:1fr}.bal{grid-template-columns:1fr}.smart th{width:7em}}
+</style>
+
+<style>
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.filters button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;min-height:40px;cursor:pointer}
+.filters button.on{background:var(--g);color:#fff;border-color:var(--g)}
+details.st{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px}
+details.st summary{cursor:pointer;font-weight:700;font-size:17px;min-height:30px}
+.model li{margin-bottom:10px}
+.qz{max-width:760px}
+.opt{display:block;width:100%;text-align:start;margin:8px 0;padding:12px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:48px;font-size:16px}
+.opt.ok{background:var(--g);color:#fff;border-color:var(--g)}.opt.no{background:light-dark(#fdeaea,#3a1717);border-color:#c0392b}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:12px 0}
+.days button{min-height:56px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:13px}
+.days button.on{background:var(--gold);color:#fff;border-color:var(--gold)}
+textarea{width:100%;min-height:110px;font:16px Tajawal;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+select{font:16px Tajawal;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:44px;max-width:100%}
+.lk{display:block;text-decoration:none;color:var(--ink)}.lk b{color:var(--g)}.lk span{display:block;font-size:14px;color:var(--mute);direction:ltr;text-align:right}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;display:none;z-index:50}
+footer{padding:30px 0;color:var(--mute);font-size:14px;border-top:1px solid var(--line);margin-top:30px}
+</style>
+<div id="toast" role="status"></div>
+<footer><div class="wrap"><p style="margin:0 0 8px;color:var(--g);font-weight:700">«بناء القيم والأخلاق العالية» — إعداد م. أحمد خضر عريقات — صدقة جارية عن روح والدته الحاجة سليمة محمود عريقات، رحمها الله وغفر لها. التطبيق مجاني، ويُرجى عدم بيعه.</p> الآيات من المصحف الشريف، والأحاديث من الصحيحين وكتب السنن مع بيان الحكم عند غيرهما؛ وللتحقق يُرجع إلى <a href="https://dorar.net/hadith">الدرر السنية</a> و<a href="https://sunnah.com">Sunnah.com</a>.</div></footer>
+
+<script src="data.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s), app=$('#app');
+const byId=Object.fromEntries(VALS.map(v=>[v.id,v])), clById=Object.fromEntries(CL.map(c=>[c.id,c]));
+const NAV=[["","الرئيسية"],["guide","دليل الاستخدام"],["all","كل القيم"],["parenting","التربية الإيجابية"],["stories","قصص الأطفال"],["posts","نصوص للنشر"],["model","القدوة الجامعة"],["psych","الجانب النفسي"],["impact","الأثر على العمل والمجتمع"],["quiz","اختبر نفسك"],["journey","رحلتي"],["links","مصادر وروابط"]];
+let S={seen:[],favs:[],week:null};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem('qiyam-v1')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('qiyam-v1',JSON.stringify(S))}catch(e){}};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const br=t=>esc(t).replace(/\n/g,'<br>');
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',1800)}
+async function copy(txt){try{await navigator.clipboard.writeText(txt);toast('تم النسخ ✓')}catch(e){const a=document.createElement('textarea');a.value=txt;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast('تم النسخ ✓')}catch(_){toast('حدد النص وانسخه يدويًا')}a.remove()}}
+const todayIdx=()=>{const d=new Date();return Math.floor(new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime()/864e5)%VALS.length};
+const chip=v=>`<a class="chip${S.seen.includes(v.id)?' seen':''}" href="#v-${v.id}">${v.n}</a>`;
+const KW=[["كيف؟","#0e6b5c"],["متى؟","#b45309"],["لماذا؟","#7e22ce"],["أين؟","#0369a1"]];
+const kqHTML=id=>KQ[id]?`<h3 style="margin:18px 0 0;font-size:18px">أسئلة للحوار مع طفلك بعد القصة</h3><div class="kq">${KQ[id].map((q,i)=>`<div style="--c:${KW[i][1]}"><b class="w">${KW[i][0]}</b><p>${esc(q[0])}</p><details><summary>فكرة للإجابة</summary><p>${esc(q[1])}</p></details></div>`).join('')}</div>`:'';
+const kqText=id=>KQ[id]?'\nأسئلة للحوار:\n'+KQ[id].map((q,i)=>KW[i][0]+' '+q[0]).join('\n'):'';
+const ev=(e)=>`<div class="verse"><div class="q">${esc(e[0])}</div><small>${esc(e[1])}</small></div>`;
+
+/* ---------- nav & search ---------- */
+function drawNav(r){$('#nav').innerHTML=NAV.map(([h,t])=>`<a href="#${h}" class="${(r===h||(h==='all'&&r.startsWith('cl-')))?'on':''}">${t}</a>`).join('')}
+const qi=$('#q'),res=$('#res');
+qi.addEventListener('input',()=>{const s=qi.value.trim().toLowerCase();if(!s){res.style.display='none';return}
+ const norm=x=>x.toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه');const ns=norm(s);
+ const m=VALS.filter(v=>norm(v.n+' '+v.en+' '+v.d).includes(ns)).slice(0,8);
+ res.innerHTML=m.length?m.map(v=>`<a href="#v-${v.id}"><b>${v.n}</b> <span class="mute">${v.en}</span></a>`).join(''):`<a class="mute">لا نتائج</a>`;res.style.display='block'});
+res.addEventListener('click',()=>{res.style.display='none';qi.value=''});
+document.addEventListener('click',e=>{if(!e.target.closest('.srch'))res.style.display='none'});
+
+/* ---------- home + tree ---------- */
+function home(){
+ const t=VALS[todayIdx()],cl=clById[t.c];
+ app.innerHTML=`<section class="band hero"><div class="wrap">
+  <h1>بناء القيم والأخلاق العالية</h1>
+  <p class="lead">من المعنى إلى التطبيق: ${VALS.length} قيمة بعمق معناها، وأدلتها، وآثارها، وطرق اكتسابها، وتطبيقها للأطفال والكبار وفي العمل، مع قصص للأطفال، وقسم للتربية الإيجابية، ونصوص جاهزة للنشر.</p>
+  <div class="verse"><div class="q">﴿أَلَمْ تَرَ كَيْفَ ضَرَبَ اللَّهُ مَثَلًا كَلِمَةً طَيِّبَةً كَشَجَرَةٍ طَيِّبَةٍ أَصْلُهَا ثَابِتٌ وَفَرْعُهَا فِي السَّمَاءِ﴾</div><small>إبراهيم: 24 — اضغط على أي ورقة في الشجرة لتفتح قيمتها</small></div>
+  <p style="margin:0">أول مرة هنا؟ <a href="#guide"><b>اقرأ دليل الاستخدام</b></a> في 5 دقائق، وثبّته من <b>Microsoft Store</b> ليكون في متناولك دائمًا، حتى دون إنترنت.</p>
+  <div class="fig" id="tree"><svg id="tsvg" role="img" aria-label="شجرة القيم"></svg><div class="tip" id="tip"></div></div>
+ </div></section>
+ <section class="band"><div class="wrap">
+  <div class="today"><div><span class="mute" style="color:#cfe8dc">قيمة اليوم · ${cl.n}</span><h2>${t.n}</h2><p>${esc(t.d)}</p><div class="q">${esc(t.ev[0][0])}</div><small style="opacity:.8">${esc(t.ev[0][1])}</small></div>
+  <div><p style="margin-top:0"><b>تحدي اليوم:</b> ${esc(t.ac[0])}</p><a class="btn pri" href="#v-${t.id}">افتح القيمة كاملة</a> <button class="btn" id="wk">اجعلها قيمة أسبوعي</button>
+  <p style="margin-bottom:4px">استكشفت ${S.seen.length} من ${VALS.length} قيمة</p><div class="prog"><i style="width:${S.seen.length/VALS.length*100}%"></i></div></div></div>
+ </div></section>
+ <section class="band" style="padding-top:0"><div class="wrap"><div class="sec-h"><h2>عائلات القيم الثماني</h2><span class="mute">القيم مترابطة؛ كل عائلة تكمّل الأخرى</span></div>
+ <div class="grid">${CL.map(c=>`<div class="card" style="border-top:5px solid ${c.col}"><h3><a href="#cl-${c.id}" style="color:${c.col};text-decoration:none">${c.n}</a></h3><p class="mute" style="margin:0">${c.d}</p><div class="chips">${VALS.filter(v=>v.c===c.id).map(chip).join('')}</div></div>`).join('')}</div></div></section>`;
+ $('#wk').onclick=()=>{startWeek(t.id);location.hash='journey'};
+ const s=$('#tsvg'),fig=$('#tree'),tip=$('#tip');
+ const draw=()=>{const W=fig.clientWidth,H=fig.clientHeight,cx=W/2,narrow=W<640,ty=H*(narrow?.72:.62);
+  let o=`<defs><linearGradient id="tr" x1="0" x2="1"><stop offset="0" stop-color="#5b3c12"/><stop offset=".5" stop-color="#8a5c22"/><stop offset="1" stop-color="#4a300d"/></linearGradient></defs>
+  <ellipse cx="${cx}" cy="${H-14}" rx="${W*.3}" ry="12" fill="var(--line)"/>
+  <path d="M${cx-W*.035} ${H-14} C${cx-W*.02} ${H*.8} ${cx-W*.025} ${ty+20} ${cx-8} ${ty} L${cx+8} ${ty} C${cx+W*.025} ${ty+20} ${cx+W*.02} ${H*.8} ${cx+W*.035} ${H-14}Z" fill="url(#tr)"/>`;
+  const n=CL.length,rr=narrow?26:Math.min(52,W*.048),lr=narrow?6.5:Math.max(9,Math.min(13,W*.012)),m=rr+lr+6;
+  const Rx=W/2-(narrow?74:m+12),Ry=ty-m-8;let leaves='',labels='';
+  const NP=[[.17,.62],[.16,.42],[.2,.19],[.5,.11],[.8,.19],[.5,.355],[.84,.42],[.83,.62]];
+  CL.forEach((c,i)=>{const a=Math.PI+(i+.5)/n*Math.PI,ex=narrow?W*NP[i][0]:cx+Rx*Math.cos(a),ey=narrow?H*NP[i][1]:ty+Ry*Math.sin(a);
+   o+=`<path d="M${cx} ${ty} Q${cx+(ex-cx)*.25} ${ey+(ty-ey)*.2} ${ex} ${ey}" stroke="#6b4716" stroke-width="${narrow?6:9}" fill="none" stroke-linecap="round"/>`;
+   const vs=VALS.filter(v=>v.c===c.id);
+   leaves+=`<circle cx="${ex}" cy="${ey}" r="${rr+lr+4}" fill="${c.col}" opacity=".16"/>`;
+   vs.forEach((v,j)=>{const b=j/vs.length*2*Math.PI+i,lx=ex+rr*Math.cos(b),ly=ey+rr*Math.sin(b);
+    leaves+=`<circle class="leaf" data-id="${v.id}" cx="${lx}" cy="${ly}" r="${lr}" fill="${c.col}" opacity="${S.seen.includes(v.id)?1:.82}"><title>${v.n}</title></circle>`});
+   leaves+=`<circle cx="${ex}" cy="${ey}" r="${narrow?5:7}" fill="var(--gold)"/>`;
+   const short=c.n.replace('قيم ',''),lw=short.length*(narrow?8.4:10)+16,lx=Math.max(lw/2+4,Math.min(W-lw/2-4,ex));
+   labels+=`<g><rect x="${lx-lw/2}" y="${ey+rr+lr+6}" width="${lw}" height="${narrow?22:26}" rx="11" fill="var(--card)" stroke="${c.col}"/><text x="${lx}" y="${ey+rr+lr+(narrow?21:24)}" text-anchor="middle" font-size="${narrow?12:14}" font-family="Tajawal" font-weight="700" fill="${c.col}">${short}</text></g>`});
+  s.innerHTML=o+leaves+labels};
+ const ro=new ResizeObserver(draw);ro.observe(fig);
+ s.addEventListener('click',e=>{const l=e.target.closest('.leaf');if(l)location.hash='v-'+l.dataset.id});
+ s.addEventListener('mousemove',e=>{const l=e.target.closest('.leaf');if(!l){tip.style.display='none';return}const r=fig.getBoundingClientRect();tip.textContent=byId[l.dataset.id].n;tip.style.display='block';tip.style.left=(e.clientX-r.left+12)+'px';tip.style.top=(e.clientY-r.top-34)+'px'});
+}
+
+/* ---------- value page ---------- */
+const PARTS=[["mean","المعنى والعمق"],["evid","الدليل"],["fx","الآثار"],["acq","الاكتساب والتنمية"],["app","التطبيق العملي"],["story","قصة للأطفال"],["psy","الجانب النفسي"],["bal","ميزان الوسط"],["post","للنشر"],["rel","قيم مترابطة"]];
+function value(id){const v=byId[id];if(!v)return home();const c=clById[v.c],i=VALS.indexOf(v),pv=VALS[(i-1+VALS.length)%VALS.length],nx=VALS[(i+1)%VALS.length];
+ if(!S.seen.includes(id)){S.seen.push(id);save()}
+ const fav=S.favs.includes(id);
+ app.innerHTML=`<section class="vh" style="background:${c.col}"><div class="wrap"><a class="tag" href="#cl-${c.id}">${c.n}</a><h1>${v.n}</h1><div class="en">${v.en}</div><p>${esc(v.d)}</p>
+ <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="fav">${fav?'★ في المفضلة':'☆ أضف للمفضلة'}</button><button class="btn" id="wk">اجعلها قيمة أسبوعي</button></div></div></section>
+ <div class="sub"><div class="wrap scroll">${PARTS.map(([k,t])=>`<button data-go="${k}">${t}</button>`).join('')}</div></div>
+ <div class="wrap">
+ <section class="blk" id="p-mean"><h2><span class="n">١</span>المعنى وعمق المعنى</h2><p style="font-size:18px">${esc(v.dp)}</p></section>
+ <section class="blk" id="p-evid"><h2><span class="n">٢</span>من نور الوحي</h2>${v.ev.map(ev).join('')}</section>
+ <section class="blk" id="p-fx"><h2><span class="n">٣</span>الآثار</h2><div class="three">${['على الفرد','على المجتمع','على العمل والإنتاج'].map((t,k)=>`<div class="card"><h3>${t}</h3><p style="margin:0">${esc(v.fx[k])}</p></div>`).join('')}</div></section>
+ <section class="blk" id="p-acq"><h2><span class="n">٤</span>طرق الاكتساب والتنمية</h2><ol class="steps">${v.ac.map(a=>`<li>${esc(a)}</li>`).join('')}</ol></section>
+ <section class="blk" id="p-app"><h2><span class="n">٥</span>التطبيق العملي في الحياة</h2><div class="three">${[['للأطفال (للوالدين والمربين)',v.k],['للكبار',v.a],['في العمل',v.w]].map(x=>`<div class="card"><h3>${x[0]}</h3><p style="margin:0">${esc(x[1])}</p></div>`).join('')}</div></section>
+ <section class="blk" id="p-story"><h2><span class="n">٦</span>قصة للأطفال</h2><div class="story"><h3>${esc(v.st[0])}</h3><p style="margin:0">${esc(v.st[1])}</p><div class="moral">العبرة: ${esc(v.st[2])}</div></div>${kqHTML(v.id)}
+  <button class="btn sm" style="margin-top:10px" data-copy="${esc(v.st[0]+'\n'+v.st[1]+'\nالعبرة: '+v.st[2]+kqText(v.id))}">نسخ القصة مع الأسئلة</button></section>
+ <section class="blk" id="p-psy"><h2><span class="n">٧</span>الجانب النفسي والاستثمار الأمثل</h2><p style="font-size:18px">${esc(v.ps)}</p></section>
+ <section class="blk" id="p-bal"><h2><span class="n">٨</span>ميزان الوسط: الفضيلة بين رذيلتين</h2><div class="bal"><div class="x"><small class="mute">تفريط</small><br><b>${esc(v.bl[0])}</b></div><div class="m">${v.n}</div><div class="x"><small class="mute">إفراط أو انحراف</small><br><b>${esc(v.bl[1])}</b></div></div></section>
+ <section class="blk" id="p-post"><h2><span class="n">٩</span>نصوص جاهزة للنشر</h2><div class="grid">${v.p.map(p=>`<div class="post">${br(p)}<br><button class="btn sm" data-copy="${esc(p)}">نسخ النص</button></div>`).join('')}</div></section>
+ <section class="blk" id="p-rel"><h2><span class="n">١٠</span>قيم مترابطة ومكملة</h2><div class="chips">${v.r.map(r=>chip(byId[r])).join('')}</div></section>
+ <div class="pn"><a class="btn" href="#v-${pv.id}">→ ${pv.n}</a><a class="btn" href="#v-${nx.id}">${nx.n} ←</a></div></div>`;
+ $('#fav').onclick=()=>{S.favs=fav?S.favs.filter(x=>x!==id):[...S.favs,id];save();value(id)};
+ $('#wk').onclick=()=>{startWeek(id);location.hash='journey'};
+ app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>$('#p-'+b.dataset.go).scrollIntoView({behavior:'smooth'}));
+}
+
+/* ---------- lists ---------- */
+function all(cid){app.innerHTML=`<section class="band"><div class="wrap"><div class="sec-h"><h2>${cid?clById[cid].n:'كل القيم'}</h2><span class="mute">${cid?clById[cid].d:VALS.length+' قيمة في 8 عائلات'}</span></div>
+ <div class="filters"><button class="${!cid?'on':''}" data-c="">الكل</button>${CL.map(c=>`<button class="${cid===c.id?'on':''}" data-c="${c.id}">${c.n}</button>`).join('')}</div>
+ <div class="grid">${VALS.filter(v=>!cid||v.c===cid).map(v=>`<a class="card lk" href="#v-${v.id}" style="border-inline-start:5px solid ${clById[v.c].col}"><b style="font-size:20px">${v.n}</b> <small class="mute">${v.en}</small><p style="margin:6px 0 0;font-size:15px">${esc(v.d)}</p></a>`).join('')}</div></div></section>`;
+ app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>location.hash=b.dataset.c?'cl-'+b.dataset.c:'all')}
+
+function stories(){app.innerHTML=`<section class="band"><div class="wrap"><div class="sec-h"><h2>قصص الأطفال: قيمة في كل حكاية</h2><span class="mute">${VALS.length} قصة · ${VALS.length*4} سؤال حوار</span></div>
+ <p class="mute" style="max-width:72ch">أبطالنا: <b>سارة</b> و<b>عمر</b> وجدّهما الحكيم. اقرأ قصة قبل النوم، ثم حاور طفلك بأسئلتها الأربعة: <b>كيف؟ متى؟ لماذا؟ أين؟</b> دعه يجيب أولًا بكلماته، ثم استعن بـ«فكرة للإجابة» عند الحاجة، وامدح تفكيره لا صحة جوابه فقط.</p>
+ <div class="card" id="rq" style="margin-bottom:16px;background:var(--gold2)"><div class="sec-h" style="margin:0"><h3 style="margin:0">لعبة السؤال العشوائي</h3><button class="btn pri sm" id="rqb">سؤال جديد</button></div><div id="rqa" class="mute">اضغط «سؤال جديد» لسؤال من أي قصة، ثم احزر قبل أن تكشف الفكرة.</div></div>
+ <div style="display:grid;gap:10px">${VALS.map(v=>`<details class="st"><summary>${esc(v.st[0])} <small class="mute">— ${v.n}</small></summary><p style="font-size:18px;line-height:2">${esc(v.st[1])}</p><p class="moral">العبرة: ${esc(v.st[2])}</p>${kqHTML(v.id)}<p style="margin-top:12px"><button class="btn sm" data-copy="${esc(v.st[0]+'\n'+v.st[1]+'\nالعبرة: '+v.st[2]+kqText(v.id))}">نسخ القصة مع الأسئلة</button> <a class="btn sm" href="#v-${v.id}">افتح القيمة</a></p></details>`).join('')}</div></div></section>`;
+ $('#rqb').onclick=()=>{const v=VALS[Math.floor(Math.random()*VALS.length)],i=Math.floor(Math.random()*4),q=KQ[v.id][i];
+  $('#rqa').innerHTML=`<p style="margin:10px 0 4px"><b style="color:${KW[i][1]}">${KW[i][0]}</b> <small class="mute">من قصة «${esc(v.st[0])}» — ${v.n}</small></p><p style="font-size:19px;font-weight:700;color:var(--ink);margin:0 0 8px">${esc(q[0])}</p><details><summary style="cursor:pointer">اكشف فكرة الإجابة</summary><p style="color:var(--g)">${esc(q[1])}</p></details>`}}
+
+function posts(){app.innerHTML=`<section class="band"><div class="wrap"><div class="sec-h"><h2>نصوص جميلة جاهزة للنسخ والنشر</h2><span class="mute">${VALS.length*2} نصًا</span></div>
+ <div class="grid">${VALS.flatMap(v=>v.p.map(p=>`<div class="post"><small class="mute">${v.n}</small><br>${br(p)}<br><button class="btn sm" data-copy="${esc(p)}">نسخ النص</button></div>`)).join('')}</div></div></section>`}
+
+/* ---------- static sections ---------- */
+const MODEL=[["الصدق والأمانة","لُقّب قبل البعثة بـ«الصادق الأمين»، وكانت قريش تودع عنده أماناتها حتى وهي تعاديه.","كتب السيرة"],["الشجاعة","قال علي رضي الله عنه: كنا إذا احمرّ البأس اتقينا برسول الله ﷺ.","رواه أحمد ونحوه في مسلم"],["الكرم والجود","«ما سُئل رسول الله ﷺ شيئًا قط فقال: لا».","متفق عليه"],["الحلم والعفو","جذبه أعرابي بردائه جذبة شديدة أثرت في عاتقه، فالتفت إليه فضحك ثم أمر له بعطاء.","متفق عليه"],["العدل","«لو أن فاطمة بنت محمد سرقت لقطعت يدها».","متفق عليه"],["التواضع","كان يكون في مهنة أهله، فإذا حضرت الصلاة خرج إليها.","رواه البخاري"],["الرحمة بالأطفال","كان يصلي وهو حامل أمامة بنت ابنته، فإذا سجد وضعها وإذا قام حملها.","متفق عليه"],["الوفاء","كان يكرم صديقات خديجة رضي الله عنها ويهدي إليهن بعد وفاتها.","متفق عليه"],["الصبر","صبر في الطائف على الأذى، ودعا لهم بدل أن يدعو عليهم، رجاء أن يخرج من أصلابهم من يعبد الله.","متفق عليه (حديث يوم الطائف)"],["الحياء","كان أشد حياءً من العذراء في خدرها.","متفق عليه"],["الرفق","«إن الله رفيق يحب الرفق في الأمر كله» قالها لعائشة حين ردت على من أساء القول.","متفق عليه"],["الشورى والحكمة","كان يشاور أصحابه في الأمور العامة، امتثالًا لقوله تعالى: ﴿وَشَاوِرْهُمْ فِي الْأَمْرِ﴾.","آل عمران: 159"]];
+function model(){app.innerHTML=`<section class="band"><div class="wrap" style="max-width:900px"><h2 style="font-size:clamp(28px,4vw,40px);color:var(--g)">القدوة الجامعة: محمد ﷺ</h2>
+ <div class="verse"><div class="q">﴿وَإِنَّكَ لَعَلَىٰ خُلُقٍ عَظِيمٍ﴾</div><small>القلم: 4 — وسُئلت عائشة رضي الله عنها عن خلقه فقالت: «كان خلقه القرآن» (رواه مسلم)</small></div>
+ <p>لم تجتمع القيم كلها في إنسان كما اجتمعت في النبي ﷺ، بشهادة أعدائه قبل أصحابه. وهذه نماذج موثقة من حياته لكل قيمة، لتكون القيم واقعًا عاشه إنسان لا مثالًا نظريًا:</p>
+ <div class="grid">${MODEL.map(m=>`<div class="card"><h3 style="color:var(--gold);font-size:18px">${m[0]}</h3><p style="margin:0">${m[1]}</p><small class="mute">${m[2]}</small></div>`).join('')}</div>
+ <div class="card" style="margin-top:20px"><h3>كيف تقتدي عمليًا؟</h3><ol class="steps"><li>اختر قيمة واحدة أسبوعيًا من سيرته ﷺ، واقرأ موقفًا واحدًا فيها كل يوم.</li><li>اسأل في كل موقف صعب: كيف كان سيتصرف ﷺ هنا؟</li><li>احكِ لأطفالك قصة من سيرته قبل النوم مرتبطة بقيمة الأسبوع.</li><li>استعن بالصحابة نماذج مكملة: صدق أبي بكر، وعدل عمر، وحياء عثمان، وشجاعة علي رضي الله عنهم.</li></ol></div></div></section>`}
+
+function psych(){app.innerHTML=`<section class="band"><div class="wrap" style="max-width:980px"><h2 style="font-size:clamp(28px,4vw,40px);color:var(--g)">الجانب النفسي: كيف تصبح القيمة جزءًا منك؟</h2>
+ <p style="font-size:18px">القيم لا تُكتسب بالمعرفة وحدها. يرى إطار مركز جوبيلي للشخصية والفضائل (جامعة برمنغهام) أن الفضائل «تُلتقط» بالقدوة، و«تُعلّم» بالشرح، و«تُطلب» بالسعي الذاتي، وأن الحكمة العملية هي التي تنسّق بينها. وهذه سبعة مبادئ نفسية لترسيخها:</p>
+ <div class="grid">${[
+ ["١. الهوية قبل الهدف","بدل «أريد أن أكون صبورًا» قل «أنا شخص صبور»، ثم اسأل: ماذا يفعل الصبور الآن؟ كل فعل صغير تصويت لصالح هويتك الجديدة."],
+ ["٢. نية التنفيذ (إذا… فإن…)","اربط القيمة بموقف محدد: «إذا غضبت من زميلي، فإني أتنفس ثلاث مرات قبل الرد». هذه الصيغة ترفع احتمال التنفيذ كثيرًا مقارنة بالنوايا العامة."],
+ ["٣. حلقة العادة","إشارة ← سلوك ← مكافأة. اجعل الإشارة واضحة، والسلوك صغيرًا، والمكافأة فورية (شعور الرضا، علامة في رحلتي)."],
+ ["٤. المحاسبة اليومية","دقيقتان قبل النوم: ماذا فعلت بقيمة اليوم؟ أين قصّرت؟ ماذا سأفعل غدًا؟ وهي ممارسة متجذرة في تراثنا باسم «محاسبة النفس»."],
+ ["٥. البيئة والصحبة","القيم معدية. صاحب من يتحلى بالقيمة التي تريدها، وأزل المحفزات التي تدفعك لعكسها."],
+ ["٦. عقلية النمو","الخلق يُكتسب بالتدريب كالعضلة: «إنما العلم بالتعلم، وإنما الحلم بالتحلم» كما روي في الأثر. السقوط جزء من الطريق لا نهايته."],
+ ["٧. الاستثمار الأمثل: القوة الذاتية","اكتشف قيمك الأقوى (يمكنك استخدام مقياس VIA المجاني)، واستثمرها في عملك وأسرتك، ثم ادعم بها القيم الأضعف."]
+ ].map(x=>`<div class="card"><h3 style="color:var(--gold);font-size:18px">${x[0]}</h3><p style="margin:0">${x[1]}</p></div>`).join('')}</div>
+ <div class="card" style="margin-top:20px"><h3>خطة 21 يومًا لترسيخ قيمة</h3><ol class="steps"><li><b>الأيام 1–7: الوعي.</b> اقرأ صفحة القيمة كاملة، ولاحظ مواقفها في يومك دون حكم.</li><li><b>الأيام 8–14: الممارسة.</b> نفّذ خطوة واحدة من «طرق الاكتساب» يوميًا وسجلها في «رحلتي».</li><li><b>الأيام 15–21: التعليم.</b> احكِ قصتها لطفل، أو انشر نصها، أو طبّق مثالها في العمل؛ فمن علّم رسّخ.</li></ol></div>
+ <div class="card" style="margin-top:20px"><h3>تنبيه نفسي مهم: الوسط الذهبي</h3><p style="margin:0">كل فضيلة وسط بين رذيلتين: الشجاعة بين الجبن والتهور، والكرم بين البخل والإسراف. لذلك تجد في كل قيمة قسم «ميزان الوسط» ليحميك من الإفراط كما يحميك من التفريط.</p></div></div></section>`}
+
+function impact(){app.innerHTML=`<section class="band"><div class="wrap"><h2 style="font-size:clamp(28px,4vw,40px);color:var(--g)">أثر القيم على الإنتاج والعمل والمجتمع</h2>
+ <div class="three" style="margin:16px 0">
+ <div class="card"><h3>في الإنتاج والجودة</h3><p style="margin:0">الإتقان والأمانة والصدق تقلل إعادة العمل والهدر والأعطال، وتجعل البيانات موثوقة فتصبح القرارات صحيحة.</p></div>
+ <div class="card"><h3>في فرق العمل</h3><p style="margin:0">وجدت دراسة Google المعروفة بـ«مشروع أرسطو» أن «الأمان النفسي» أهم عوامل فعالية الفرق: أن يشعر الفرد أنه لن يُحرج أو يُعاقب إذا اعترف بخطأ أو سأل أو اقترح. وهذا ثمرة مباشرة للرفق والعفو والصدق والتواضع.</p></div>
+ <div class="card"><h3>في المجتمع</h3><p style="margin:0">المجتمع الذي تسوده الأمانة والعدل والرحمة يقلّ فيه النزاع وتكثر فيه الثقة، فتنخفض كلفة الرقابة والتقاضي، ويتفرغ الناس للبناء والإنتاج.</p></div></div>
+ <div class="sec-h"><h2>كل قيمة وأثرها على العمل والإنتاج</h2></div>
+ <table class="smart stack"><thead><tr><th>القيمة</th><th>الأثر على العمل والإنتاج</th><th>الأثر على المجتمع</th></tr></thead><tbody>${VALS.map(v=>`<tr><td><a href="#v-${v.id}"><b>${v.n}</b></a></td><td>${esc(v.fx[2])}</td><td>${esc(v.fx[1])}</td></tr>`).join('')}</tbody></table></div></section>`}
+
+const LINKS=[["القرآن الكريم مع التفاسير والترجمات","https://quran.com","للرجوع إلى الآيات وتدبرها"],["Sunnah.com","https://sunnah.com","كتب السنة بالعربية والإنجليزية"],["مركز جوبيلي للشخصية والفضائل — جامعة برمنغهام","https://www.jubileecentre.ac.uk/character-education/","إطار تربية الشخصية والفضائل في المدارس"],["مقياس VIA لنقاط القوة في الشخصية (مجاني)","https://www.viacharacter.org","اكتشف قيمك الأقوى في 15 دقيقة"],["Greater Good in Action — جامعة كاليفورنيا بيركلي","https://ggia.berkeley.edu/","تمارين عملية مثبتة للامتنان واللطف والتسامح"],["Greater Good Magazine","https://greatergood.berkeley.edu","مقالات علمية مبسطة عن الأخلاق والسعادة"],["Character Lab","https://characterlab.org","أدلة عملية لتنمية الشخصية عند الأطفال والمراهقين"],["CASEL — التعلم الاجتماعي والعاطفي","https://casel.org","إطار عالمي لمهارات الأطفال الاجتماعية والعاطفية"],["Google re:Work — فعالية الفرق والأمان النفسي","https://rework.withgoogle.com/intl/en/guides/understand-team-effectiveness","نتائج مشروع أرسطو حول الفرق الفعالة"],["Common Sense Education — المواطنة الرقمية","https://www.commonsense.org/education","قيم الأخلاق في العالم الرقمي للأطفال"]];
+const ALINKS=[
+["الأخلاق والقيم من الوحي","موسوعة الأخلاق والسلوك — الدرر السنية","https://dorar.net/alakhlaq","موسوعة علمية محكمة لكل خُلق: تعريفه، وأدلته، وأقسامه، ووسائل اكتسابه، وموانعه"],
+["الأخلاق والقيم من الوحي","الموسوعة الحديثية — الدرر السنية","https://dorar.net/hadith","ابحث عن أي حديث واعرف درجته وحكم العلماء عليه"],
+["الأخلاق والقيم من الوحي","تفسير — التفاسير الكبرى في مكان واحد","https://tafsir.app","اقرأ تفسير أي آية في القيم من عشرات التفاسير المعتمدة"],
+["الأخلاق والقيم من الوحي","إسلام ويب","https://www.islamweb.net","مكتبة إسلامية ومقالات وفتاوى في الأخلاق والتربية"],
+["الأخلاق والقيم من الوحي","شبكة الألوكة — الآداب والأخلاق","https://www.alukah.net/sharia/11874/","مقالات وخطب ودراسات في الآداب والأخلاق والتربية الأخلاقية"],
+["التربية والأطفال","بوابة التربية — يونيسف (بالعربية)","https://www.unicef.org/egypt/ar/parenting-hub","أدوات عملية للتربية الإيجابية والانضباط دون عنف من الولادة حتى 18 سنة"],
+["التربية والأطفال","دليل التربية الأسرية الإيجابية — يونيسف (PDF)","https://www.unicef.org/egypt/media/6836/file/Positive%20Parenting%20Toolkit%20%28AR%29.pdf","دليل عربي شامل قابل للتحميل للآباء ومقدمي الرعاية"],
+["التربية والأطفال","مؤسسة هنداوي — بوك تايم","https://www.hindawi.org/ar","كتب أطفال مصورة مجانية بالعربية، ومكتبة كتب عربية مجانية للكبار"],
+["التربية والأطفال","صفحات — قصص الأطفال","https://www.safahat.org/books/categories/children.stories/","قصص أطفال عربية مجانية للقراءة والتحميل"],
+["التعلم وتطوير الذات","إدراك — منصة التعليم العربية","https://www.edraak.org","مساقات عربية مجانية في المهارات الحياتية والتربية والقيادة (مؤسسة الملكة رانيا)"]];
+const lcard=l=>`<a class="card lk" href="${l[1]}" target="_blank" rel="noopener"><b>${l[0]}</b><p style="margin:4px 0">${l[2]}</p><span>${l[1].replace('https://','').slice(0,60)}</span></a>`;
+function links(){const cats=[...new Set(ALINKS.map(a=>a[0]))];
+ app.innerHTML=`<section class="band"><div class="wrap"><div class="sec-h"><h2>مصادر موثوقة وروابط تفاعلية</h2><span class="mute">${ALINKS.length} موقعًا عربيًا · ${LINKS.length} مصدرًا عالميًا</span></div>
+ <div class="filters"><button data-j="ar">المواقع العربية</button><button data-j="gl">المصادر العالمية</button></div>
+ <div id="ar"><h2 style="color:var(--g);font-size:26px">المواقع العربية</h2>${cats.map(c=>`<h3 style="color:var(--gold);margin-top:18px">${c}</h3><div class="grid">${ALINKS.filter(a=>a[0]===c).map(a=>lcard(a.slice(1))).join('')}</div>`).join('')}</div>
+ <div id="gl" style="margin-top:32px"><h2 style="color:var(--g);font-size:26px">المصادر العالمية</h2><div class="grid">${LINKS.map(lcard).join('')}</div></div></div></section>`;
+ app.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>$('#'+b.dataset.j).scrollIntoView({behavior:'smooth'}))}
+
+/* ---------- quiz ---------- */
+let QZ=null;
+function newQuiz(){const sh=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+ QZ={i:0,score:0,qs:sh(VALS).slice(0,10).map((v,k)=>{const t=k%3,pr=t===0?['أي قيمة يدل عليها هذا النص؟',v.ev[0][0]]:t===1?['ما القيمة التي هذا تعريفها؟',v.d]:['ما القيمة التي تقع في الوسط وتفريطها:',v.bl[0]];
+  return {pr,ans:v.id,opts:sh([v,...sh(VALS.filter(x=>x!==v)).slice(0,3)])}})}}
+function quiz(){if(!QZ)newQuiz();const q=QZ.qs[QZ.i];
+ if(!q){app.innerHTML=`<section class="band"><div class="wrap qz"><h2>النتيجة: ${QZ.score} من 10</h2><p>${QZ.score>=8?'ممتاز! أنت قريب من قلب هذه القيم.':QZ.score>=5?'جيد جدًا، استمر في الاستكشاف.':'كل رحلة تبدأ بخطوة، تصفح القيم وأعد المحاولة.'}</p><button class="btn pri" id="again">اختبار جديد</button></div></section>`;$('#again').onclick=()=>{QZ=null;quiz()};return}
+ app.innerHTML=`<section class="band"><div class="wrap qz"><div class="sec-h"><h2>اختبر نفسك</h2><span class="mute">السؤال ${QZ.i+1} من 10 · النتيجة ${QZ.score}</span></div><div class="prog"><i style="width:${QZ.i*10}%"></i></div>
+ <p style="margin-top:18px"><b>${q.pr[0]}</b></p><div class="verse"><div class="q" style="font-size:1.1em">${esc(q.pr[1])}</div></div>
+ ${q.opts.map(o=>`<button class="opt" data-o="${o.id}">${o.n}</button>`).join('')}<div id="fb"></div></div></section>`;
+ app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(QZ.lock)return;QZ.lock=1;const ok=b.dataset.o===q.ans;if(ok)QZ.score++;
+  app.querySelectorAll('.opt').forEach(x=>{if(x.dataset.o===q.ans)x.classList.add('ok');else if(x===b)x.classList.add('no')});
+  $('#fb').innerHTML=`<p>${ok?'أحسنت!':'الإجابة الصحيحة: '+byId[q.ans].n}</p><button class="btn pri" id="nx">التالي</button> <a class="btn" href="#v-${q.ans}">تعرّف على القيمة</a>`;
+  $('#nx').onclick=()=>{QZ.i++;QZ.lock=0;quiz()}})}
+
+/* ---------- journey ---------- */
+function startWeek(id){S.week={id,start:Date.now(),days:[0,0,0,0,0,0,0],notes:''};save();toast('بدأت رحلة أسبوع مع: '+byId[id].n)}
+function journey(){const w=S.week,v=w&&byId[w.id];
+ app.innerHTML=`<section class="band"><div class="wrap" style="max-width:900px"><h2 style="font-size:clamp(28px,4vw,40px);color:var(--g)">رحلتي مع القيم</h2>
+ <div class="card"><h3>قيمة الأسبوع</h3><select id="pick"><option value="">اختر قيمة…</option>${CL.map(c=>`<optgroup label="${c.n}">${VALS.filter(x=>x.c===c.id).map(x=>`<option value="${x.id}" ${w&&w.id===x.id?'selected':''}>${x.n}</option>`).join('')}</optgroup>`).join('')}</select>
+ ${v?`<p style="margin-bottom:0"><b>${v.n}:</b> ${esc(v.d)}</p><p class="mute" style="margin:4px 0">علّم كل يوم طبّقت فيه خطوة من خطوات الاكتساب:</p>
+ <div class="days">${w.days.map((d,k)=>`<button data-d="${k}" class="${d?'on':''}">اليوم ${k+1}${d?'<br>✓':''}</button>`).join('')}</div>
+ <p style="margin:0 0 10px">أنجزت ${w.days.filter(Boolean).length} من 7 أيام</p>
+ <ol class="steps">${v.ac.map(a=>`<li>${esc(a)}</li>`).join('')}</ol>
+ <h3 style="margin-top:16px">يومياتي ومحاسبتي</h3><textarea id="notes" placeholder="ماذا فعلت اليوم بهذه القيمة؟ أين قصّرت؟ ماذا سأفعل غدًا؟">${esc(w.notes||'')}</textarea>`:'<p class="mute">اختر قيمة لتبدأ رحلة 7 أيام.</p>'}</div>
+ <div class="card" style="margin-top:16px"><h3>تقدمي</h3><p>استكشفت ${S.seen.length} من ${VALS.length} قيمة</p><div class="prog"><i style="width:${S.seen.length/VALS.length*100}%"></i></div></div>
+ <div class="card" style="margin-top:16px"><h3>المفضلة</h3>${S.favs.length?`<div class="chips">${S.favs.filter(f=>byId[f]).map(f=>chip(byId[f])).join('')}</div>`:'<p class="mute" style="margin:0">لم تضف قيمًا بعد. اضغط ☆ في صفحة أي قيمة.</p>'}</div>
+ <p class="mute" style="font-size:14px">تُحفظ رحلتك في هذا المتصفح فقط.</p></div></section>`;
+ $('#pick').onchange=e=>{if(e.target.value){startWeek(e.target.value);journey()}};
+ app.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{S.week.days[b.dataset.d]=S.week.days[b.dataset.d]?0:1;save();journey()});
+ const n=$('#notes');if(n)n.oninput=()=>{S.week.notes=n.value;save()}}
+
+/* ---------- positive parenting (from UNICEF/MoSS guide) ---------- */
+const PTOOLS=[["العناية بمقدمي الرعاية","صحة الوالدين النفسية أولًا: لا يُطلب منك أن تكون مثاليًا، بل هادئًا محبًّا وقت الشدة."],["دعم الأطفال معنويًا","علاقة وطيدة تختلف أدواتها حسب العمر: من الاحتضان والروتين للصغار، إلى الاعتراف بالمشاعر ومنح المساحة للمراهقين."],["الصحة والتغذية","طبق متوازن، ونشاط يومي، ونظافة شخصية ومنزلية تحمي الجسد والمزاج معًا."],["التأديب الإيجابي","تشجيع السلوك الجيد ومعالجة السلبي دون عنف: قواعد متفق عليها، ونتائج أفعال لا عقوبات."],["التعلم وتطوير المهارات","أنشطة مناسبة لكل عمر تملأ الفراغ بالنافع وتقلل السلوكيات السلبية."]];
+const PTOPICS=[
+["اعتنِ بنفسك قبل أن ترعى غيرك",["لست وحدك: تحدث يوميًا مع صديق أو قريب، ولا تخجل من طلب المساعدة.","خصص لنفسك نشاطًا مريحًا ولو قصيرًا حين ينام الأطفال.","عند الغضب الشديد: ابتعد 10 دقائق، خذ 5 أنفاس طويلة بطيئة، ثم انشغل بنشاط مختلف.","إن كان الرضيع لا يكفّ عن البكاء: ضعه على ظهره في مكان آمن وابتعد قليلًا، واطمئن عليه كل بضع دقائق."]],
+["تواصل الأبوين: البيت المتناغم يربّي",["الأطفال الذين يشهدون النزاع والعنف الأسري أكثر عرضة للقلق والمشكلات السلوكية؛ فأنتما القدوة الأولى.","كونا مستمعَين جيدَين: لا مقاطعة، وإيماءة واهتمام حقيقي وأسئلة للفهم.","اطلب «افعل» بدل «لا تفعل»، وبصوت هادئ، مع ذكر أثره عليك.","اشكر شريكك حتى على «الواجبات» اليومية.","استخدم رسائل «أنا أشعر…» بدل «أنت دائمًا…» التي تلقي اللوم.","إذا تصاعد الجدال: هدنة 10 دقائق، ثم وقت خاص بكما دون الأطفال."]],
+["المال والأسرة: درس في الأولويات",["أشرك أبناءك فوق 12 سنة في رسم ميزانية الأسرة على ورقة: ماذا ننفق؟ ما الأساسي وما الكمالي؟","ابحثوا معًا عن بدائل أرخص وترشيد للكهرباء والماء، وابتعدوا عن الإنفاق الضار كالتدخين.","النتيجة: يتعلمون قيمة المال، وترتيب الأولويات، وتتواضع طلباتهم حين يعرفون وضع الأسرة."]],
+["الأشقاء: حلٌّ يرضي الجميع",["كلّف الأكبر بمسؤوليات صغيرة مناسبة لعمره تجاه الأصغر؛ فهي تبني المسؤولية والرابطة.","ضع جدولًا زمنيًا لمشاركة الألعاب والأجهزة.","عند الخصام اسألهم: ما المشكلة بالضبط؟ بماذا يشعر كل واحد؟ ما الحلول الممكنة؟ اختاروا حلًا «كلنا نفوز»، وجرّبوه، ثم فكروا كيف نتجنب تكرار المشكلة."]],
+["الدعم المعنوي حسب العمر",["علامات الضغط عند الصغار: التذمر، العدوانية، التعلق الزائد، الاستيقاظ ليلًا، وتراجع مهارات اكتسبوها.","الروتين اليومي الثابت (الإفطار، اللعب، القيلولة، قصة النوم) يمنح الطفل الأمان.","ساعده على التعبير عن مشاعره بالرسم أو الدمى: «بماذا يشعر أرنوب؟».","في اللعب دعه يقود: صف ما يفعله، وكرر كلامه، وامدح فقط، وتجنب الأوامر والانتقاد.","مع المراهق: اعترف بحقه في الغضب والإحباط، وذكّره بتحديات تجاوزها، واترك له مساحة حين يريد الانعزال، وساعده على البقاء قريبًا من أصدقائه.","كن صادقًا في الإجابة عن أسئلتهم، وإن لم تعرف فابحثا معًا في مصادر موثوقة."]],
+["القواعد الذهبية للتأديب الإيجابي",["التواصل: حدّثهم كل يوم عن يومك واستمع لهم، واعتذر حين تخطئ أو تفقد أعصابك.","ضعوا القواعد معًا واتفقوا مسبقًا على نتيجة مخالفتها.","الاحترام: استمع أكثر مما تتكلم، واحترم آراءهم ومشاعرهم.","القدوة: الأب يُري ابنه كيف يُعامَل المرأة باحترام وثقة، والأم تُري ابنتها المرأة القوية الفاعلة في أسرتها ومجتمعها.","الدعم: كن بجانبهم، ودعهم يعبّرون بحرية، وطوّر مواهبهم.","الحب بلا شروط: عناق و«أحبك» بلا سبب لها أثر عظيم في شعورهم بقيمتهم."]],
+["أدوات عملية للسلوك",["خطة يومية مكتوبة يشاركون في وضعها، فيها وقت للعب والعائلة وأعمال المنزل، ووقت حرّ غير مخطط.","امدح السلوك الجيد فورًا، واتفق على مكافآت بسيطة غير مادية.","تعليمات مباشرة محددة واقعية مناسبة للعمر: الهدوء 15 دقيقة أثناء مكالمة ممكن، أما طوال اليوم فلا.","مسؤوليات منزلية للأولاد والبنات على حد سواء، مع استثمار مواهب كل منهم: «كلنا في مركب واحد».","للسلوك السلبي: توقف 10 ثوانٍ وتنفس، ثم التجاهل حتى يتوقف فالثناء، أو إعادة التوجيه لنشاط ممتع، أو «التهدئة» 5 دقائق لمن تجاوز 4 سنوات.","«نتائج الأفعال» ليست عقوبات بل فرص لتعليم المسؤولية: متفق عليها مسبقًا، ومشروحة، وواقعية المدة، وتعقبها فرصة لفعل جيد يُمدح عليه.","تجنب العبارات المذلة مثل «فكرة غبية»، وصف بدلها شعورك: «لن أرتاح لهذا لأن…»."]],
+["كيف تتحكم في غضبك؟",["لاحظ ما يغضبك عادة ومتى (التعب؟ الوحدة؟) وعالج السبب: نم قليلًا أو اطلب العون.","خذ 20 ثانية و5 أنفاس بطيئة قبل الرد.","فرّق بين الأهداف القصيرة (نظافة البيت، المذاكرة، وقت الشاشة) والأهداف البعيدة: أن يكبر ابنك مسؤولًا، متعاطفًا، محترمًا، مستقلًا، مسالمًا، واثقًا، سعيدًا، ناجحًا.","واسأل نفسك: ما الأهم؛ طاعة عمياء لكل أمر، أم ثقته بنفسه وعلاقتك به؟"]],
+["التعلم وتطوير المهارات",["الرضّع والصغار: ألعاب بسيطة من البيت تنمي البصر والسمع واللمس والحركة والكلام.","3–6 سنوات: ألعاب التمثيل والخيال، والصلصال المنزلي، ومسؤوليات صغيرة كجمع الألعاب وطي الملابس.","7–12 سنة: زراعة نبتة تعلّم المسؤولية برعاية كائن حي، وشجرة العائلة التي تبني الجذور والتواصل، وتجارب علمية بسيطة تحت الإشراف.","المراهقون: هدف شخصي يُتابع يوميًا بساعة عمل ومكافأة معنوية، ورياضة مشتركة، وجرد الأشياء غير المستخدمة لإصلاحها أو التبرع بها.","العمل للآخرين: إعداد طعام للمحتاجين، وشراء حاجات الجيران المسنين، والتطوع؛ فهو يعلّمهم ألا يكونوا أنانيين."]],
+["المذاكرة: داعمون لا مراقبون",["لا تنجز مشروع ابنك عنه؛ فهذا يعلّمه الاعتماد على غيره وأن ينسب عمل غيره لنفسه.","مكان هادئ، وساعات متفق عليها، واستراحة قصيرة كل ساعة تقريبًا، وجلسات تبدأ قصيرة ثم تطول.","ثبّت مواعيد الوجبات والنوم فهي تنظم المزاج والسلوك.","امدح الالتزام والسؤال الذكي والتفكير المبدع أكثر من انتقاد التقصير.","الخطأ جزء من التعلم: «فكّر في إجابة أخرى وتذكّر ما تعلمناه» بدل «خطأ! قلناها ألف مرة».","العلاقة وتقدير الطفل لذاته أهم بكثير من الدرجات."]],
+["سلامة الأطفال على الإنترنت",["المخاطر: الاستغلال من بالغين، والمحتوى الضار، ومشاركة الصور والمعلومات الخاصة، والتنمر.","فعّل الرقابة الأبوية وإعدادات الخصوصية الصارمة، وغطِّ الكاميرا حين لا تُستخدم.","حوار مفتوح، واستكشاف المواقع معًا، واتفاق أسري: لا هواتف أثناء الوجبات والوقت العائلي.","عِدهم ألا تغضب أو تعاقب إن أخبروك بشيء أزعجهم، وأوفِ بوعدك؛ فهذا يحفظ الثقة.","انتبه لعلامات القلق: الانسحاب أو التكتم أو الهوس بالإنترنت."]],
+["الصحة والتغذية والحركة",["الطبق المتوازن ثلاث مجموعات: طاقة (حبوب وخبز)، وبناء (بقول وحليب وبيض ولحوم)، وحماية (خضار وفواكه).","قلّل الملح والسكر والدهون، ولا تجعل الحلوى مكافأة أو وسيلة لإسكات الطفل.","ساعة نشاط بدني يوميًا للأطفال موزعة على اليوم، وفترات راحة من الجلوس الطويل.","غسل اليدين بالماء والصابون 20 ثانية على الأقل قبل الطعام وبعد المرحاض والعودة من الخارج.","المطبخ مدرسة: التخطيط بميزانية، والعمل الجماعي، ومهارات اليد."]],
+["حماية الطفل: خطوط حمراء",["لا للعنف بأشكاله: الجسدي كالضرب، والنفسي كالإهانة والسباب والتقليل من الشأن.","يؤكد الدليل رفض ختان البنات لأضراره الصحية والنفسية، ويذكر أن دار الإفتاء المصرية أفتت بتحريمه.","ويرفض زواج الأطفال دون 18 سنة لمخاطره على صحة الفتاة وتعليمها وحقوقها.","عند أي عنف ضد طفل: اطلب المساعدة فورًا (في الدليل خط نجدة الطفل المصري 16000، وفي الأردن رقم الطوارئ الموحد 911)."]]];
+const PVALS=[
+["hubb","الحب غير المشروط","يجعل الدليل شعور الطفل بأنه محبوب أساس تقديره لذاته.","عناق يومي و«أحبك» بلا مناسبة، ولا تربط الحب بالدرجات أو الطاعة."],
+["adab","الاحترام والإصغاء","استمع أكثر مما تتكلم، ولا تقاطع، واحترم الرأي والمشاعر.","اجعل أول دقيقة من كل حديث مع ابنك إصغاءً كاملًا بلا هاتف."],
+["sabr","الصبر","يتكرر في الدليل: «تحلّوا بالصبر» مع المشاعر والأخطاء والتعلم.","قاعدة 10 ثوانٍ و5 أنفاس قبل أي رد على سلوك مزعج."],
+["razana","ضبط الغضب والحلم","تهدئة النفس قبل التصرف، وتمييز الهدف البعيد عن القريب.","اكتب أهدافك البعيدة لابنك وعلّقها: مسؤول، متعاطف، واثق…"],
+["rifq","الرفق ونبذ العنف","الدليل كله بديل عن العنف الجسدي والنفسي في التربية.","استبدل الصراخ بصوت منخفض وجملة قصيرة واضحة."],
+["sidq","الصدق والمصارحة","كونوا صادقين في الإجابة، وشجعوا الصراحة والتواصل المفتوح.","إن لم تعرف الجواب قل: «لا أعرف، لنبحث معًا»."],
+["khata","الاعتذار والتعلم من الخطأ","اعتذر حين تخطئ أو تفقد أعصابك؛ والخطأ عند الطفل جزء من التعلم.","اعتذر لابنك صراحة مرة واحدة على الأقل هذا الأسبوع حين تخطئ."],
+["wilaya","المسؤولية","مسؤوليات مناسبة للعمر، وعلى قدر الحرية تكون المسؤولية.","جدول مهام منزلي يتناوب فيه الجميع، ورعاية نبتة لكل طفل."],
+["taawun","التعاون وتقاسم العبء","«كلنا في مركب واحد»: توزيع عادل لأعمال البيت بين الكبار والصغار.","اجتماع أسري أسبوعي قصير لتوزيع المهام."],
+["adl","العدل والمساواة","المسؤوليات للأولاد والبنات على حد سواء، وحلول يفوز فيها كل الأشقاء.","استخدم خطوات «حل يرضي الجميع» في أول خلاف قادم."],
+["shukr","الشكر والتقدير","اشكروا الشريك حتى على الواجبات، وامدحوا الأطفال على السلوك الجيد.","امدح سلوكًا محددًا: «شكرًا لأنك رتّبت الطاولة دون أن أطلب»."],
+["rahma","الرحمة والعطاء للآخرين","طعام للمحتاجين، وحاجات الجيران المسنين، والتطوع.","مشروع عطاء شهري يختاره الأبناء وينفذونه بأنفسهم."],
+["nazaha","الأمانة والنزاهة في التعلم","لا تنجز المشروع عن طفلك حتى لا يتعلم نسبة عمل غيره لنفسه.","ساعد بالشرح والتشجيع، واترك العمل كله له."],
+["azm","الإصرار والاستقلالية","أهداف شخصية للمراهق يتابع تقدمه فيها يوميًا.","هدف واحد لكل ابن هذا الشهر، وساعة يومية له، ومكافأة معنوية."],
+["hikma","الحكمة التربوية","التمييز بين المهم والأهم، والعلاقة قبل الطاعة.","قبل أي معركة تربوية اسأل: هل تخدم الهدف البعيد؟"],
+["sirr","حفظ الخصوصية","حماية المعلومات والصور الخاصة وخصوصية الأسرة على الإنترنت.","اتفاق أسري مكتوب: ما الذي لا يُنشر عنا أبدًا؟"],
+["birr","البر وصلة الرحم","شجرة العائلة، وقصص الأجداد، والتواصل مع الأقارب.","ارسموا شجرة العائلة واتصلوا بقريب لم تتواصلوا معه منذ مدة."],
+["qanaa","القناعة وترشيد الإنفاق","ميزانية الأسرة بالمشاركة: الأساسي قبل الكمالي.","ميزانية شهرية مصوّرة يشارك فيها الأبناء فوق 12 سنة."]];
+const PSAY=[["توقف عن الضجيج!","من فضلك تحدث بصوت منخفض."],["لا تبعثر المطبخ!","من فضلك ضع طبقك في المغسلة."],["أنت لا تهتم بي أبدًا.","أنا أتضايق حين لا نجلس معًا."],["لا تزعجني الآن.","أعطني خمس دقائق أنهي عملي ثم أكون معك."],["هذه فكرة غبية.","لن أرتاح لهذا لأن… ما رأيك بـ…؟"],["خطأ! قلناها ألف مرة.","فكّر في إجابة أخرى، وتذكّر ما تعلمناه."],["لماذا لوّنت الشجرة بالأصفر؟","لوّنت شجرة جميلة! أخبرني عنها."],["ستُحرم من اللعب شهرًا!","إذا لم ترتب ألعابك فلن نلعب بها هذه الساعة."]];
+const PPOSTS=["التربية الإيجابية ليست تساهلًا…\nبل حزمٌ دافئ: قواعد واضحة، وحبّ بلا شروط. 💚\n#بناء_القيم #التربية_الإيجابية","قل «افعل» بدل «لا تفعل».\n«من فضلك ضع طبقك في المغسلة» تُنجز ما لا تُنجزه عشر صرخات.\n#التربية_الإيجابية","ما الأهم: طاعة عمياء لكل أمر…\nأم طفل واثق بنفسه يحبك ويثق بك؟\n#تربية #بناء_القيم","اعتذر لطفلك حين تخطئ…\nفأنت تعلّمه بذلك أعظم درس في الشجاعة والتواضع. 🤍\n#التربية_الإيجابية"];
+function parenting(){app.innerHTML=`<section class="vh" style="background:#7e22ce"><div class="wrap"><span class="tag">مستخلص من دليل مرفق</span><h1>التربية الإيجابية: الموضوعات والقيم</h1><p>أهم موضوعات «دليل التربية الأسرية الإيجابية» الصادر عن يونيسف مصر ووزارة التضامن الاجتماعي، مُلخّصة بأسلوبنا، مع استخراج أعلى القيم فيه وربطها بقيم هذا التطبيق.</p></div></section>
+ <div class="sub"><div class="wrap scroll"><button data-go="tools">الأدوات الخمس</button><button data-go="topics">أهم الموضوعات</button><button data-go="vals">أعلى القيم</button><button data-go="say">قل ولا تقل</button><button data-go="plan">خطة الأسرة</button><button data-go="ppost">للنشر</button></div></div>
+ <div class="wrap">
+ <section class="blk" id="p-tools"><h2><span class="n">١</span>الأدوات الخمس للتربية الإيجابية</h2><div class="grid">${PTOOLS.map((t,i)=>`<div class="card" style="border-top:4px solid var(--gold)"><h3 style="font-size:18px">${i+1}. ${t[0]}</h3><p style="margin:0">${t[1]}</p></div>`).join('')}</div>
+  <p class="mute">الهدف الذي يعلنه الدليل: طفل منضبط ذاتيًا عبر التواصل والاستماع، مع نظام وحدود واضحة، وبديل حقيقي عن العنف في التربية.</p></section>
+ <section class="blk" id="p-topics"><h2><span class="n">٢</span>أهم الموضوعات</h2><div style="display:grid;gap:10px">${PTOPICS.map((t,i)=>`<details class="st" ${i<2?'open':''}><summary>${t[0]}</summary><ol class="steps" style="margin-top:10px">${t[1].map(x=>`<li>${x}</li>`).join('')}</ol></details>`).join('')}</div></section>
+ <section class="blk" id="p-vals"><h2><span class="n">٣</span>أعلى القيم المستخرجة من الدليل (${PVALS.length} قيمة)</h2><p class="mute">كل قيمة مرتبطة بصفحتها الكاملة في التطبيق؛ اضغط اسمها للتعمق.</p>
+  <div class="grid">${PVALS.map(v=>`<div class="card" style="border-inline-start:5px solid ${clById[byId[v[0]].c].col}"><a href="#v-${v[0]}" style="text-decoration:none"><h3 style="font-size:19px;margin-bottom:2px">${v[1]}</h3></a><small class="mute">← ${byId[v[0]].n}</small><p style="margin:8px 0 4px"><b>في الدليل:</b> ${v[2]}</p><p style="margin:0;color:var(--g)"><b>طبّقها:</b> ${v[3]}</p></div>`).join('')}</div></section>
+ <section class="blk" id="p-say"><h2><span class="n">٤</span>قل ولا تقل: لغة التربية الإيجابية</h2>
+  <table class="smart stack"><thead><tr><th>بدل أن تقول</th><th>قل</th></tr></thead><tbody>${PSAY.map(s=>`<tr><td style="color:light-dark(#b42318,#ff9b8f)">✗ ${s[0]}</td><td style="color:var(--g);font-weight:700">✓ ${s[1]}</td></tr>`).join('')}</tbody></table></section>
+ <section class="blk" id="p-plan"><h2><span class="n">٥</span>خطة الأسرة الأسبوعية (مقترحة)</h2><ol class="steps">
+  <li><b>السبت:</b> اجتماع أسري 15 دقيقة: نختار قيمة الأسبوع من الأعلى، ونضع القواعد ونتائجها معًا، ونوزع المهام.</li>
+  <li><b>يوميًا:</b> 15 دقيقة لعب يقوده الطفل، وقصة القيمة قبل النوم، ومدح سلوك محدد واحد على الأقل.</li>
+  <li><b>منتصف الأسبوع:</b> عمل عطاء مشترك (طعام لمحتاج، أو زيارة قريب مسن).</li>
+  <li><b>عند كل خلاف:</b> خطوات «حل يرضي الجميع»: المشكلة، المشاعر، الحلول، الاختيار، التجربة.</li>
+  <li><b>الجمعة:</b> ماذا تعلمنا؟ من يستحق الشكر؟ وتسجيل التقدم في «رحلتي».</li></ol>
+  <a class="btn pri" href="#journey">ابدأ رحلة أسبوع لقيمة الأسرة</a></section>
+ <section class="blk" id="p-ppost"><h2><span class="n">٦</span>نصوص جاهزة للنشر</h2><div class="grid">${PPOSTS.map(p=>`<div class="post">${br(p)}<br><button class="btn sm" data-copy="${esc(p)}">نسخ النص</button></div>`).join('')}</div></section>
+ <p class="mute" style="font-size:14px;padding:16px 0">المصدر: <a href="https://www.unicef.org/egypt/ar/parenting-hub" target="_blank" rel="noopener">بوابة التربية — يونيسف مصر</a>، و«دليل التربية الأسرية الإيجابية — تكافل وكرامة» (يونيسف مصر ووزارة التضامن الاجتماعي، بدعم من الاتحاد الأوروبي). المحتوى أعلاه تلخيص وإعادة صياغة؛ وأرقام الخطوط الساخنة في الدليل مصرية.</p></div>`;
+ app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>$('#p-'+b.dataset.go).scrollIntoView({behavior:'smooth'}))}
+
+/* ---------- user guide ---------- */
+const GUIDE=[
+["ما هذا التطبيق؟",`<p>«بناء القيم والأخلاق العالية» تطبيق تربوي مجاني يضم <b>${VALS.length} قيمة</b> موزعة على <b>8 عائلات</b> مترابطة، ويشرح كل قيمة من المعنى إلى التطبيق: للأطفال والكبار، وفي العمل. وهو عمل خيري وصدقة جارية عن روح الحاجة سليمة محمود عريقات رحمها الله، من إعداد م. أحمد خضر عريقات.</p><p><b>لمن هو؟</b> للآباء والأمهات، والمعلمين، والمدربين، والمشرفين والقادة، وكل من يريد أن يبني نفسه بالقيم.</p>`],
+["تثبيته على جهازك",`<ol class="steps"><li>افتح <b>Microsoft Store</b> على Windows 10 أو 11 وابحث عن <b>«بناء القيم والأخلاق العالية»</b>.</li><li>اضغط <b>«الحصول» (Get)</b> أو <b>«تثبيت» (Install)</b>؛ التطبيق مجاني تمامًا.</li><li>بعد التثبيت تجده في قائمة ابدأ بأيقونة شجرة القيم، ويمكنك تثبيته على شريط المهام.</li><li>تصلك التحديثات تلقائيًا من المتجر.</li></ol><p class="mute">يعمل التطبيق كاملًا دون اتصال بالإنترنت؛ أما الروابط الخارجية في «مصادر وروابط» فتُفتح في متصفحك.</p>`],
+["الصفحة الرئيسية وشجرة القيم",`<p>الشجرة مستوحاة من قوله تعالى: ﴿كَشَجَرَةٍ طَيِّبَةٍ أَصْلُهَا ثَابِتٌ وَفَرْعُهَا فِي السَّمَاءِ﴾. كل <b>غصن</b> عائلة من القيم، وكل <b>ورقة</b> قيمة. اضغط أي ورقة لتفتح صفحتها (وفي الحاسوب يظهر اسمها عند تمرير الفأرة).</p><p><b>قيمة اليوم:</b> تتغير تلقائيًا كل يوم، ومعها تحدٍّ عملي صغير، وزر «اجعلها قيمة أسبوعي».</p><p><b>شريط التقدم:</b> يبيّن عدد القيم التي استكشفتها، وتظهر علامة ✓ بجوار كل قيمة قرأتها.</p>`],
+["العائلات الثماني",`<ul>${CL.map(c=>`<li><b style="color:${c.col}">${c.n}:</b> ${c.d}</li>`).join('')}</ul><p>القيم مترابطة؛ لذلك تجد في نهاية كل قيمة «قيمًا مترابطة ومكملة» تنقلك إليها مباشرة.</p>`],
+["صفحة القيمة: 10 أقسام",`<p>استخدم شريط الأقسام المثبّت أعلى الصفحة للانتقال السريع:</p><ol class="steps"><li><b>المعنى والعمق:</b> التعريف ثم المعنى العميق الذي يغيّر الفهم.</li><li><b>من نور الوحي:</b> آيات وأحاديث صحيحة أو حسنة مع مصادرها.</li><li><b>الآثار:</b> على الفرد، والمجتمع، والعمل والإنتاج.</li><li><b>طرق الاكتساب والتنمية:</b> 4 خطوات عملية مرتبة.</li><li><b>التطبيق العملي:</b> للأطفال (موجه للوالدين والمربين)، وللكبار، وفي العمل.</li><li><b>قصة للأطفال:</b> مع العبرة، و4 أسئلة حوار (كيف؟ متى؟ لماذا؟ أين؟)، وزر نسخ.</li><li><b>الجانب النفسي:</b> كيف تكتسب القيمة وتستثمرها نفسيًا.</li><li><b>ميزان الوسط:</b> الفضيلة بين التفريط والإفراط.</li><li><b>نصوص جاهزة للنشر:</b> بزر نسخ مباشر.</li><li><b>قيم مترابطة:</b> لتكمل رحلتك.</li></ol><p>أسفل الصفحة زرا «السابق» و«التالي»، وأعلاها زر ☆ المفضلة وزر «اجعلها قيمة أسبوعي».</p>`],
+["البحث",`<p>اكتب في مربع البحث اسم القيمة بالعربية أو الإنجليزية أو كلمة من تعريفها (مثل: «الغضب»، «Courage»). البحث لا يتأثر بالهمزات ولا بالتاء المربوطة.</p>`],
+["الأقسام العامة في شريط التنقل",`<ul><li><b>كل القيم:</b> بطاقات لجميع القيم مع تصفية حسب العائلة.</li><li><b>التربية الإيجابية:</b> أهم موضوعات دليل يونيسف للتربية الأسرية الإيجابية، و18 قيمة مستخرجة منه مربوطة بصفحاتها، وجدول «قل ولا تقل»، وخطة أسرية أسبوعية.</li><li><b>قصص الأطفال:</b> ${VALS.length} قصة أبطالها سارة وعمر وجدّهما الحكيم، مع 4 أسئلة حوار لكل قصة (كيف؟ متى؟ لماذا؟ أين؟) وفكرة للإجابة، ولعبة «السؤال العشوائي».</li><li><b>نصوص للنشر:</b> ${VALS.length*2} نصًا جاهزًا لوسائل التواصل.</li><li><b>القدوة الجامعة:</b> مواقف موثقة من حياة النبي ﷺ لكل قيمة.</li><li><b>الجانب النفسي:</b> 7 مبادئ لترسيخ القيم وخطة 21 يومًا.</li><li><b>الأثر على العمل والمجتمع:</b> جدول يربط كل قيمة بأثرها.</li><li><b>اختبر نفسك:</b> 10 أسئلة متجددة.</li><li><b>رحلتي:</b> متابعتك الشخصية.</li><li><b>مصادر وروابط:</b> مواقع عربية موثوقة مصنفة (الأخلاق من الوحي، التربية والأطفال، التعلم) ومصادر عالمية.</li></ul>`],
+["رحلتي: كيف تبني قيمة في أسبوع؟",`<ol class="steps"><li>اختر قيمة من القائمة أو من زر «اجعلها قيمة أسبوعي».</li><li>كل يوم طبّق خطوة من خطوات الاكتساب، ثم اضغط مربع اليوم ليصبح ذهبيًا ✓.</li><li>اكتب في «يومياتي ومحاسبتي»: ماذا فعلت؟ أين قصّرت؟ ماذا سأفعل غدًا؟ (يُحفظ تلقائيًا).</li><li>في نهاية الأسبوع انتقل لقيمة مترابطة، أو كرر القيمة نفسها حتى تصبح عادة.</li></ol><p class="mute">تُحفظ الرحلة والمفضلة في الجهاز والمتصفح نفسه فقط، ولا تُرسل إلى أي مكان.</p>`],
+["الاختبار",`<p>10 أسئلة عشوائية من ثلاثة أنواع: تعرّف على القيمة من دليلها، أو من تعريفها، أو من رذيلة التفريط فيها. تظهر الإجابة الصحيحة فورًا مع رابط للقيمة، والنتيجة في النهاية مع زر «اختبار جديد».</p>`],
+["أفكار للاستخدام",`<ul><li><b>في الأسرة:</b> قيمة أسبوعية للعائلة، تُقرأ قصتها قبل النوم، ويُعلّق تحدّيها على الثلاجة، ويُراجع في جلسة الجمعة.</li><li><b>في المدرسة:</b> قيمة الأسبوع في الإذاعة الصباحية، والاختبار مسابقةً بين الفصول.</li><li><b>في العمل:</b> افتتح اجتماع الفريق بقيمة الأسبوع، وناقش تطبيقها في عملكم.</li><li><b>للقادة:</b> استخدم «الأثر على العمل» و«الجانب النفسي» في برامج القيادة وثقافة المؤسسة.</li><li><b>للنشر:</b> انسخ نص القيمة وانشره، فلعل كلمة تصل إلى قلب، فيكون أجرها في ميزان صاحبة هذه الصدقة.</li></ul>`],
+["الأمانة العلمية",`<p>الآيات من المصحف الشريف بالرسم الإملائي، والأحاديث من الصحيحين وكتب السنن مع ذكر الحكم عند غيرهما. للتحقق: <a href="https://dorar.net/hadith">الدرر السنية</a> و<a href="https://quran.com">Quran.com</a>. وما في الأقسام النفسية مستند إلى أطر معروفة (مركز جوبيلي للشخصية والفضائل، علم النفس الإيجابي، دراسة Google عن الأمان النفسي).</p>`],
+["أسئلة شائعة",`<p><b>هل يعمل دون إنترنت؟</b> نعم، كل المحتوى والخطوط داخل التطبيق؛ تحتاج الإنترنت فقط لفتح الروابط الخارجية.</p><p><b>هل يمكن مشاركته؟</b> نعم، وهذا مقصده؛ فهو صدقة جارية. شاركه مجانًا ولا تبعه.</p><p><b>هل يجمع بياناتي؟</b> لا. لا حسابات ولا إعلانات ولا تتبع؛ تقدّمك يُحفظ على جهازك فقط.</p><p><b>ضاعت رحلتي!</b> الحفظ محلي على هذا الجهاز؛ إلغاء تثبيت التطبيق أو استخدام جهاز آخر يبدأ رحلة جديدة.</p>`]];
+function guideHTML(){return GUIDE.map((g,i)=>`<section class="card" id="g${i}" style="margin-bottom:14px"><h3 style="color:var(--g)">${i+1}. ${g[0]}</h3>${g[1]}</section>`).join('')}
+function guide(){app.innerHTML=`<section class="band"><div class="wrap" style="max-width:960px"><div class="sec-h"><h2 style="font-size:clamp(28px,4vw,40px);color:var(--g)">دليل الاستخدام</h2><span><button class="btn sm" id="gdl">تنزيل الدليل كملف</button> <button class="btn sm" id="gpr" hidden>طباعة الدليل</button></span></div>
+ <div class="scroll" style="margin-bottom:16px">${GUIDE.map((g,i)=>`<button class="btn sm" data-g="${i}">${g[0]}</button>`).join('')}</div>${guideHTML()}</div></section>`;
+ app.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>$('#g'+b.dataset.g).scrollIntoView({behavior:'smooth'}));
+ $('#gdl').onclick=dlGuide;
+ {const p=$('#gpr');p.hidden=false;p.onclick=()=>window.print()}}
+async function dlGuide(){const html=`<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>دليل استخدام تطبيق بناء القيم والأخلاق العالية</title><style>body{font-family:Tahoma,Arial,sans-serif;line-height:1.9;max-width:860px;margin:30px auto;padding:0 20px;color:#17231f}h1,h3{color:#0f5a46}.ded{background:#0f5a46;color:#fff;padding:14px;border-radius:12px;text-align:center}.card{border:1px solid #ddd;border-radius:12px;padding:12px 18px;margin:12px 0}.mute{color:#666}ol.steps li{margin:6px 0}</style></head><body><div class="ded">عمل خيري وصدقة جارية عن روح الحاجة سليمة محمود عريقات — اللهم ارحمها واغفر لها<br>إعداد: م. أحمد خضر عريقات</div><h1>دليل استخدام تطبيق «بناء القيم والأخلاق العالية»</h1>${guideHTML()}</body></html>`;
+ try{const u=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='دليل استخدام تطبيق بناء القيم.html';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast('تم حفظ الدليل ✓')}
+ catch(e){copy(GUIDE.map(g=>g[0]+'\n'+g[1].replace(/<[^>]+>/g,' ').replace(/\s+/g,' ')).join('\n\n'));toast('نُسخ نص الدليل؛ الصقه في ملف')}}
+
+/* ---------- store edition: installed from Microsoft Store, no in-app installer ---------- */
+
+/* ---------- router ---------- */
+document.addEventListener('click',e=>{const c=e.target.closest('[data-copy]');if(c)copy(c.dataset.copy)});
+function route(){const r=location.hash.slice(1);drawNav(r);
+ document.documentElement.style.setProperty('--hh',document.querySelector('header').offsetHeight+'px');
+ if(r.startsWith('v-'))value(r.slice(2));else if(r.startsWith('cl-'))all(r.slice(3));
+ else ({all:()=>all(),guide,parenting,stories,posts,model,psych,impact,quiz,journey,links}[r]||home)();
+ window.scrollTo(0,0)}
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>

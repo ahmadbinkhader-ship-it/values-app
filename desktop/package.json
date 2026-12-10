@@ -1,0 +1,33 @@
+{
+  "name": "values-app",
+  "productName": "بناء القيم والأخلاق العالية",
+  "version": "1.0.0",
+  "description": "تطبيق تربوي مجاني لبناء القيم والأخلاق العالية — إعداد م. أحمد خضر عريقات — صدقة جارية عن روح الحاجة سليمة محمود عريقات",
+  "author": "أحمد خضر عريقات",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win appx nsis"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.uraiqat.values",
+    "files": ["main.js", "app/**/*"],
+    "directories": { "buildResources": "build" },
+    "win": { "target": ["appx", "nsis"], "icon": "build/icon.png" },
+    "appx": {
+      "identityName": "AboKhader.ValuesApp",
+      "publisher": "CN=6F7DEFF2-4122-4064-9EA1-202916C5918B",
+      "publisherDisplayName": "Abo Khader",
+      "displayName": "بناء القيم والأخلاق العالية",
+      "languages": ["ar-JO", "en-US"],
+      "backgroundColor": "#0f5a46",
+      "showNameOnTiles": true
+    },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true },
+    "artifactName": "ValuesApp-${version}.${ext}"
+  }
+}

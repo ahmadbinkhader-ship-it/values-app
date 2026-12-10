@@ -1,0 +1,53 @@
+name: Build Windows Store package
+on:
+  workflow_dispatch:
+    inputs:
+      identity_name:
+        description: "Package/Identity/Name from Partner Center"
+        required: false
+        default: ""
+      publisher:
+        description: "Package/Identity/Publisher (CN=...) from Partner Center"
+        required: false
+        default: ""
+      version:
+        description: "App version (e.g. 1.0.0)"
+        required: false
+        default: ""
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Copy app into desktop shell
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force desktop/app | Out-Null
+          Copy-Item index.html,data.js,fonts.css,manifest.webmanifest,icon-*.png desktop/app/
+          Copy-Item -Recurse fonts desktop/app/fonts
+      - name: Apply Partner Center identity
+        if: ${{ inputs.identity_name != '' && inputs.publisher != '' }}
+        shell: pwsh
+        working-directory: desktop
+        env:
+          ID_NAME: ${{ inputs.identity_name }}
+          PUB: ${{ inputs.publisher }}
+          VER: ${{ inputs.version }}
+        run: |
+          $p = Get-Content package.json -Raw -Encoding utf8 | ConvertFrom-Json
+          $p.build.appx.identityName = $env:ID_NAME
+          $p.build.appx.publisher = $env:PUB
+          if ($env:VER) { $p.version = $env:VER }
+          $p | ConvertTo-Json -Depth 20 | Set-Content package.json -Encoding utf8
+      - working-directory: desktop
+        run: npm install
+      - working-directory: desktop
+        run: npx electron-builder --win appx nsis --publish never
+      - uses: actions/upload-artifact@v4
+        with:
+          name: values-app-windows
+          path: |
+            desktop/dist/*.appx
+            desktop/dist/*.exe
