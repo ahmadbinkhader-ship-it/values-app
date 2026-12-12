@@ -25,7 +25,7 @@ jobs:
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force desktop/app | Out-Null
-          Copy-Item index.html,data.js,fonts.css,manifest.webmanifest,icon-*.png desktop/app/
+          Copy-Item index.html,data.js,fonts.css,manifest.webmanifest,icon-*.png,install-phone.js desktop/app/
           Copy-Item -Recurse fonts desktop/app/fonts
       - name: Apply Partner Center identity
         if: ${{ inputs.identity_name != '' && inputs.publisher != '' }}
